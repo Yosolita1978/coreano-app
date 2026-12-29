@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Coreano paso a paso</title>
+<meta name="description" content="Aprende a leer coreano y tus primeras frases, con explicaciones en español.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ff5a3c">
+<meta property="og:title" content="Coreano paso a paso">
+<meta property="og:description" content="Aprende a leer coreano y tus primeras frases, con explicaciones en español.">
+<meta property="og:image" content="https://yosolita1978.github.io/coreano-app/icon-512.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#17131f);--ink:light-dark(#17131f,#fff4e2);--soft:light-dark(#ffe8d1,#2d2638);--mute:light-dark(#66544f,#c6b9c6);--link:light-dark(#ab2f17,#ff9d86);--good:light-dark(#0a6a65,#62d8d0);--bad:light-dark(#b01f2e,#ff8f98);--go:light-dark(#17131f,#ffc531);--on-go:light-dark(#fff4e2,#17131f);--coral:#ff5a3c;--teal:#19a7a0}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Gothic A1","Noto Sans KR",sans-serif}
+h1,h2,p{margin:0}
+main{flex:1;overflow-y:auto}
+main>*{max-width:720px;margin-inline:auto}
+button,.go,nav a,summary{min-height:48px;font:inherit;color:inherit;cursor:pointer}
+button:active,.go:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.go{display:flex;align-items:center;justify-content:center;width:100%;border:0;border-radius:14px;background:var(--go);color:var(--on-go);font-size:18px;font-weight:800;text-decoration:none}
+.go:disabled{opacity:.5}
+.status{padding:12px 16px;background:var(--soft);color:var(--bad)}
+svg{display:block}
+.line{fill:none;stroke:currentColor;stroke-width:12;stroke-linecap:round}
+.prop .line{stroke-width:2.5}
+svg text{font:800 50px "Gothic A1","Noto Sans KR",sans-serif;text-anchor:middle}
+.who{flex:none;width:56px;height:56px;border-radius:23%;background:var(--coral);color:#17131f}
+.who.big{width:176px;height:176px;margin-bottom:20px}
+.tell{display:flex;align-items:center;gap:14px;text-align:start}
+.tell .again{margin-left:-12px}
+.tell .who{width:88px;height:88px}
+.who.yes{animation:hop .45s}
+.who.no{animation:shake .4s}
+@keyframes hop{40%{transform:translateY(-14px)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){.who{animation:none!important}}
+
+.hero{max-width:none;padding:24px max(16px,calc(50vw - 344px));background:var(--coral);color:var(--ink);--ink:#17131f;--go:#17131f;--on-go:#fff4e2}
+.hero h1{font-size:32px;font-weight:800;line-height:1.1}
+.hero p{margin-top:8px}
+.block{display:flex;align-items:center;gap:20px;margin:28px 0 20px}
+.block svg{flex:none;width:min(46vw,210px)}
+.block .hi{width:min(30vw,150px)}
+.bubble{padding:14px 16px;border-radius:18px 18px 18px 4px;background:#fff4e2;font-size:clamp(28px,8.4vw,60px);font-weight:800;line-height:1.2;white-space:nowrap}
+.block ul{margin:0;padding:0;list-style:none}
+.block li{display:flex;align-items:baseline;gap:10px;font-size:18px}
+.block li b{width:1.2em;font-size:28px;line-height:1.4}
+
+details{border-bottom:1px solid var(--soft)}
+summary,.locked{display:grid;grid-template-columns:56px minmax(0,1fr);gap:2px 14px;padding:16px;list-style:none}
+summary>*,.locked>*{grid-column:2}
+summary>.who,.locked>.who{grid-area:1/1/span 4}
+.locked .who{filter:grayscale(1);opacity:.45}
+.locked{border-bottom:1px solid var(--soft);color:var(--mute)}
+.locked h2{font-size:18px;font-weight:800;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary h2,.locked h2{text-wrap:balance}
+summary h2{font-size:18px;font-weight:800;line-height:1.3}
+summary span{color:var(--mute);font-size:15px}
+summary i{height:6px;margin-top:8px;border-radius:3px;background:var(--soft);overflow:hidden}
+summary i::before{content:"";display:block;height:100%;width:var(--p);background:var(--teal)}
+.in{padding:0 16px 20px}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:0 14px;width:100%;padding:10px 0;border:0;border-top:1px solid var(--soft);background:none;text-align:start}
+.item>b{font-size:44px;line-height:1.2;text-align:center;color:var(--link)}
+.item.long{display:block}
+.item.long>b{display:block;font-size:26px;text-align:start}
+.item strong,.item small{display:block}
+.item strong{font-weight:800}
+small{font-size:14px;color:var(--mute)}
+.item .step{color:var(--link)}
+.in .go{margin-top:12px}
+.help{padding:20px 16px 28px}
+.help p{margin-bottom:12px}
+a{color:var(--link)}
+
+.quiz{display:flex;flex-direction:column;min-height:100%;padding:8px 16px 16px}
+.top{display:flex;align-items:center;gap:12px;font-size:15px}
+.top a{display:grid;place-items:center;width:48px;height:48px;margin-left:-12px;font-size:28px;text-decoration:none}
+.top .who{width:36px;height:36px}
+.top span{margin-left:auto;color:var(--mute);white-space:nowrap}
+.ask{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-block:12px;text-align:center}
+.ask b{font-size:128px;line-height:1.15;font-weight:800}
+.ask b.long{font-size:clamp(30px,10vw,46px);text-wrap:balance;word-break:keep-all}
+.ask p{max-width:34em;margin-top:12px}
+.typed{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:10px;border-bottom:3px solid var(--link)}
+.typed output{font-size:30px;font-weight:800;line-height:1.3;word-break:keep-all}
+.typed button{width:48px;border:0;background:none;font-size:22px}
+.typed button:disabled{opacity:.3}
+.typed .good{color:var(--good)}
+.typed .bad{color:var(--bad)}
+.play{display:grid;place-items:center;width:128px;height:128px;margin-top:16px;border:0;border-radius:50%;background:var(--coral);color:#17131f}
+.say{min-height:104px;margin-bottom:12px;text-align:center}
+p.yes,p.no{margin-bottom:8px;font-weight:800;color:var(--good)}
+p.no{color:var(--bad)}
+.row{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.row button{flex:0 1 48px;padding:0;border:0;border-radius:8px;background:var(--soft);font-size:21px}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.tiles button{min-width:52px;padding:4px 16px;border:0;border-radius:12px;background:var(--soft);font-size:21px;font-weight:800}
+.tiles button:disabled{opacity:.25}
+.say strong{font-weight:800}
+.again{padding:0 12px;border:0;background:none;color:var(--link)}
+.opts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.opts.long{gap:8px}
+.opts button{flex:1 1 40%;min-height:68px;padding:8px;border:2px solid var(--soft);border-radius:14px;background:var(--soft);font-size:26px;font-weight:800;line-height:1.25;word-break:keep-all}
+.opts.long button{flex-basis:100%;min-height:54px;font-size:18px}
+.opts .bad{border-color:var(--bad)}
+.opts .good{background:var(--teal);border-color:var(--teal);color:#17131f}
+
+nav{display:flex;border-top:1px solid var(--soft);padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;display:grid;place-items:center;min-height:56px;color:var(--mute);text-decoration:none}
+nav a[aria-current]{color:var(--link);font-weight:800;box-shadow:inset 0 3px var(--coral)}
+@media(max-height:640px){.ask b{font-size:76px}.play{width:88px;height:88px;margin-top:8px}.play svg{width:48px}.say{min-height:84px}.who.big{width:120px;height:120px}.opts button{min-height:56px}.opts.long button{min-height:48px;font-size:16px}}
+@media(display-mode:standalone){.install{display:none}}
+</style>
+</head>
+<body>
+<p class="status" id="status" role="status" hidden></p>
+<main id="main"></main>
+<nav id="nav"><a href="#hangul">Hangul</a><a href="#frases">Frases</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hat" viewBox="56 54 400 164" overflow="visible"><path d="M208 64Q256 54 304 64L314 186H198Z"/><path d="M200 164Q256 176 312 164" fill="none" stroke="#ff5a3c" stroke-width="6"/><path d="M62 200Q256 164 450 200Q256 222 62 200Z" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/></symbol>
+</svg>
+
+<script src="progreso.js"></script>
+<script type="module">
+// Basado en Kana, de Javier Jair Trejo García (licencia MIT): https://github.com/jairtrejo/kana
+// Letra: [coreano, romanización, explicación, texto para la voz, otras respuestas válidas]. Palabra o frase: [coreano, romanización, español, nota, otras respuestas válidas].
+const TRACKS = {
+  hangul: [
+    { id: 'vocales', title: 'Vocales básicas', items: [
+      ['ㅏ', 'a', 'Como la a de «casa».', '아'],
+      ['ㅓ', 'eo', 'Entre la o y la a: di o con la boca abierta, sin redondear los labios.', '어'],
+      ['ㅗ', 'o', 'Como la o de «oso», con los labios redondeados.', '오'],
+      ['ㅜ', 'u', 'Como la u de «luna».', '우'],
+      ['ㅡ', 'eu', 'Di u, pero con los labios estirados, como al sonreír.', '으'],
+      ['ㅣ', 'i', 'Como la i de «isla».', '이']] },
+    { id: 'consonantes-1', title: 'Consonantes básicas, parte 1', items: [
+      ['ㄱ', 'g/k', 'Entre la g de «gato» y una k suave.', '가'],
+      ['ㄴ', 'n', 'Como la n de «nada».', '나'],
+      ['ㄷ', 'd/t', 'Entre la d de «dos» y una t suave.', '다'],
+      ['ㄹ', 'r/l', 'Entre vocales, como la r de «cara». Al final de sílaba, como una l.', '라'],
+      ['ㅁ', 'm', 'Como la m de «mano».', '마']] },
+    { id: 'consonantes-2', title: 'Consonantes básicas, parte 2', items: [
+      ['ㅂ', 'b/p', 'Entre la b de «barco» y una p suave.', '바'],
+      ['ㅅ', 's', 'Como la s de «sol». Delante de ㅣ suena casi como «sh».', '사'],
+      ['ㅇ', 'muda/ng', 'Al inicio de la sílaba no suena. Al final suena como la n de «tango».', '앙'],
+      ['ㅈ', 'j', 'Parecida a la ch de «chico», pero más suave. No es la j española.', '자'],
+      ['ㅎ', 'h', 'Una h soplada, como en el inglés «house».', '하']] },
+    { id: 'vocales-y', title: 'Vocales con sonido «i» delante', items: [
+      ['ㅑ', 'ya', 'Como ia en «hacia». Es ㅏ con un trazo más.', '야'],
+      ['ㅕ', 'yeo', 'Una i rápida seguida de ㅓ.', '여'],
+      ['ㅛ', 'yo', 'Como io en «radio».', '요'],
+      ['ㅠ', 'yu', 'Como iu en «ciudad».', '유']] },
+    { id: 'vocales-e', title: 'Vocales con sonido «e»', items: [
+      ['ㅐ', 'ae', 'Como la e de «mesa». Hoy casi nadie la distingue de ㅔ al hablar.', '애'],
+      ['ㅔ', 'e', 'Como la e de «mesa».', '에'],
+      ['ㅒ', 'yae', 'Como ie en «bien». Se usa poco.', '얘'],
+      ['ㅖ', 'ye', 'Como ie en «bien».', '예']] },
+    { id: 'aspiradas', title: 'Consonantes con soplo de aire', items: [
+      ['ㅋ', 'k', 'Una k con soplo: pon la mano frente a la boca y siente el aire.', '카'],
+      ['ㅌ', 't', 'Una t con soplo de aire.', '타'],
+      ['ㅍ', 'p', 'Una p con soplo de aire.', '파'],
+      ['ㅊ', 'ch', 'Como la ch de «chico», con soplo de aire.', '차']] },
+    { id: 'tensas', title: 'Consonantes dobles o tensas', items: [
+      ['ㄲ', 'kk', 'Como la c de «casa»: seca, tensa y sin soplo.', '까'],
+      ['ㄸ', 'tt', 'Como la t de «taza»: seca, tensa y sin soplo.', '따'],
+      ['ㅃ', 'pp', 'Como la p de «pan»: seca, tensa y sin soplo.', '빠'],
+      ['ㅆ', 'ss', 'Una s más fuerte y tensa.', '싸'],
+      ['ㅉ', 'jj', 'Como la ch de «chico», tensa y sin soplo.', '짜']] },
+    { id: 'vocales-compuestas', title: 'Vocales combinadas', items: [
+      ['ㅘ', 'wa', 'ㅗ + ㅏ. Como ua en «cuatro».', '와'],
+      ['ㅙ', 'wae', 'ㅗ + ㅐ. Como ue en «fuego».', '왜'],
+      ['ㅚ', 'oe', 'ㅗ + ㅣ. Hoy suena igual que ㅙ: ue.', '외'],
+      ['ㅝ', 'wo', 'ㅜ + ㅓ. Como uo en «cuota», con la o más abierta.', '워'],
+      ['ㅞ', 'we', 'ㅜ + ㅔ. Como ue en «fuego».', '웨'],
+      ['ㅟ', 'wi', 'ㅜ + ㅣ. Como ui en «cuidado».', '위'],
+      ['ㅢ', 'ui', 'ㅡ + ㅣ dichas rápido, sin redondear los labios.', '의']] },
+    { id: 'finales', title: 'Consonantes al final (batchim)', items: [
+      ['악', 'ak', 'La k se corta: no sueltes el aire. Igual con ㅋ y ㄲ.', '악', ['앜', '앆']],
+      ['안', 'an', 'Termina en una n clara.', '안'],
+      ['앋', 'at', 'Una t cortada. Al final, ㅅ, ㅆ, ㅈ, ㅊ y ㅌ suenan igual.', '앋', ['앗', '았', '앚', '앛', '앝']],
+      ['알', 'al', 'Termina en l, como «sol».', '알'],
+      ['암', 'am', 'Cierra los labios al final.', '암'],
+      ['압', 'ap', 'Cierra los labios y no sueltes el aire. Igual con ㅍ.', '압', ['앞']],
+      ['앙', 'ang', 'Aquí ㅇ sí suena: como la n de «tango».', '앙']] },
+    { id: 'palabras', title: 'Tus primeras palabras', words: true, items: [
+      ['나무', 'namu', 'árbol'], ['바다', 'bada', 'mar'], ['우유', 'uyu', 'leche'], ['아이', 'ai', 'niño o niña'],
+      ['커피', 'keopi', 'café'], ['버스', 'beoseu', 'autobús'], ['사과', 'sagwa', 'manzana'], ['물', 'mul', 'agua'],
+      ['집', 'jip', 'casa'], ['밥', 'bap', 'arroz, comida'], ['사람', 'saram', 'persona'], ['한국', 'hanguk', 'Corea']] }
+  ],
+  frases: [
+    { id: 'saludos', title: 'Saludar y despedirse', words: true, items: [
+      ['안녕하세요', 'annyeonghaseyo', 'Hola', 'Sirve a cualquier hora del día.'],
+      ['만나서 반가워요', 'mannaseo bangawoyo', 'Mucho gusto'],
+      ['잘 지냈어요?', 'jal jinaesseoyo', '¿Cómo has estado?'],
+      ['안녕히 가세요', 'annyeonghi gaseyo', 'Adiós (a quien se va)'],
+      ['안녕히 계세요', 'annyeonghi gyeseyo', 'Adiós (a quien se queda)']] },
+    { id: 'cortesia', title: 'Cortesía', words: true, items: [
+      ['네', 'ne', 'Sí'],
+      ['아니요', 'aniyo', 'No'],
+      ['감사합니다', 'gamsahamnida', 'Gracias'],
+      ['죄송합니다', 'joesonghamnida', 'Perdón'],
+      ['괜찮아요', 'gwaenchanayo', 'Está bien, no pasa nada'],
+      ['저기요', 'jeogiyo', 'Disculpe (para llamar a alguien)', 'Así se llama al mesero en un restaurante.']] },
+    { id: 'presentarse', title: 'Presentarte', words: true, items: [
+      ['저는 마리아예요', 'jeoneun mariayeyo', 'Soy María', 'Cambia 마리아 por tu nombre. Si termina en consonante, usa 이에요 en vez de 예요.'],
+      ['이름이 뭐예요?', 'ireumi mwoyeyo', '¿Cómo te llamas?'],
+      ['어디에서 왔어요?', 'eodieseo wasseoyo', '¿De dónde vienes?'],
+      ['한국어를 배우고 있어요', 'hangugeoreul baeugo isseoyo', 'Estoy aprendiendo coreano'],
+      ['한국어를 조금 해요', 'hangugeoreul jogeum haeyo', 'Hablo un poco de coreano', '', ['조금 한국어를 해요']]] },
+    { id: 'entenderse', title: 'Cuando no entiendes', words: true, items: [
+      ['잘 모르겠어요', 'jal moreugesseoyo', 'No lo sé bien'],
+      ['천천히 말해 주세요', 'cheoncheonhi malhae juseyo', 'Hable despacio, por favor'],
+      ['다시 말해 주세요', 'dasi malhae juseyo', 'Repítalo, por favor'],
+      ['스페인어 할 수 있어요?', 'seupeineo hal su isseoyo', '¿Habla español?'],
+      ['이게 뭐예요?', 'ige mwoyeyo', '¿Qué es esto?'],
+      ['도와주세요', 'dowajuseyo', 'Ayúdeme, por favor']] },
+    { id: 'comer', title: 'Comer y comprar', words: true, items: [
+      ['메뉴 주세요', 'menyu juseyo', 'El menú, por favor', '주세요 es «deme, por favor». Ponlo detrás de lo que quieras pedir.'],
+      ['물 주세요', 'mul juseyo', 'Agua, por favor'],
+      ['이거 주세요', 'igeo juseyo', 'Deme esto, por favor'],
+      ['안 맵게 해 주세요', 'an maepge hae juseyo', 'Sin picante, por favor'],
+      ['맛있어요', 'masisseoyo', 'Está rico'],
+      ['얼마예요?', 'eolmayeyo', '¿Cuánto cuesta?'],
+      ['계산해 주세요', 'gyesanhae juseyo', 'La cuenta, por favor']] },
+    { id: 'moverse', title: 'Moverte por la ciudad', words: true, items: [
+      ['화장실이 어디예요?', 'hwajangsiri eodiyeyo', '¿Dónde está el baño?', '어디예요? es «¿dónde está?». Cambia lo de delante.'],
+      ['역이 어디예요?', 'yeogi eodiyeyo', '¿Dónde está la estación?'],
+      ['여기로 가 주세요', 'yeogiro ga juseyo', 'Lléveme aquí, por favor', 'Para el taxi, mostrando la dirección.'],
+      ['여기 세워 주세요', 'yeogi sewo juseyo', 'Pare aquí, por favor'],
+      ['오른쪽', 'oreunjjok', 'derecha'],
+      ['왼쪽', 'oenjjok', 'izquierda']] }
+  ]
+};
+const LESSONS = Object.values(TRACKS).flat();
+const $ = id => document.getElementById(id);
+const sample = list => list[Math.floor(Math.random() * list.length)];
+const shuffle = list => list.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+
+// Teclado: junta las teclas en sílabas, como el teclado coreano del teléfono.
+const START = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const VOWEL = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+const FINAL = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+const JOIN = { ㅗㅏ: 'ㅘ', ㅗㅐ: 'ㅙ', ㅗㅣ: 'ㅚ', ㅜㅓ: 'ㅝ', ㅜㅔ: 'ㅞ', ㅜㅣ: 'ㅟ', ㅡㅣ: 'ㅢ' };
+const KEYS = ['ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ', 'ㅁㄴㅇㄹㅎㅗㅓㅏㅣ', 'ㅋㅌㅊㅍㅠㅜㅡ', 'ㅃㅉㄸㄲㅆㅒㅖ'];
+function compose(keys) {
+  let out = '', a = '', v = '', f = '';
+  const flush = () => {
+    out += a && v ? String.fromCharCode(0xAC00 + (START.indexOf(a) * 21 + VOWEL.indexOf(v)) * 28 + (f ? FINAL.indexOf(f) : 0)) : a + v;
+    a = v = f = '';
+  };
+  for (const k of keys)
+    if (VOWEL.includes(k)) {
+      if (f) { const next = f; f = ''; flush(); a = next; v = k; }
+      else if (JOIN[v + k]) v = JOIN[v + k];
+      else { if (v) flush(); v = k; }
+    } else if (a && v && !f && FINAL.includes(k)) f = k;
+    else { flush(); a = k; }
+  flush();
+  return out;
+}
+
+// Al escuchar, primero se ofrecen las letras que más se confunden, y nunca dos que suenan igual.
+const CONFUSED = ['ㄱㅋㄲ', 'ㄷㅌㄸ', 'ㅂㅍㅃ', 'ㅈㅊㅉ', 'ㅅㅆ', 'ㄴㄹㅁㅇ', 'ㅏㅑㅓ', 'ㅓㅗㅕㅛ', 'ㅜㅡㅠㅢ', 'ㅐㅒㅖㅔ', 'ㅘㅝ', 'ㅙㅚㅞㅟㅢ', '악앋압', '안암앙알'];
+const SAME_SOUND = ['ㅐㅔ', 'ㅒㅖ', 'ㅙㅚㅞ'];
+const share = (groups, a, b) => groups.some(g => g.includes(a.ko) && g.includes(b.ko));
+
+const byId = new Map();
+for (const [track, lessons] of Object.entries(TRACKS))
+  for (const lesson of lessons) {
+    lesson.track = track;
+    lesson.items = lesson.items.map(([ko, rom, text, extra, same]) => {
+      const item = lesson.words
+        ? { ko, rom, answer: text, note: extra ?? '', voice: ko, kind: track }
+        : { ko, rom, answer: rom, note: text, voice: extra, kind: VOWEL.includes(ko) ? 'vocal' : START.includes(ko) ? 'consonante' : 'sílaba' };
+      item.words = !!lesson.words;
+      item.phrase = track === 'frases';
+      item.same = same ?? [];
+      item.id = [...ko].map(c => c.codePointAt(0).toString(16)).join('-');
+      if (item.phrase) {
+        const plain = ko.replace(/[?]/g, '');
+        item.tiles = plain.includes(' ') ? plain.split(' ') : [...plain];
+        item.join = plain.includes(' ') ? ' ' : '';
+        item.plain = plain;
+      }
+      byId.set(item.id, item);
+      return item;
+    });
+  }
+
+// Reglas: cada repaso pide escribir y escuchar. Los 4 repasos caen el primer día y 1, 3 y 7 días después.
+// Lo aprendido vuelve cada 14 días. Un error quita un paso.
+const STEPS = 4;
+const WAIT = [0, 1, 2, 4, 14];
+function day(plus = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + plus);
+  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+}
+const showDay = due => due <= day() ? 'hoy' : 'el ' + new Date(due + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long' });
+function grade(s, check, right) {
+  if (!right) {
+    const step = Math.max(0, s.step - 1);
+    return { step, due: day(step ? 1 : 0), recall: false, listen: false, passed: s.passed };
+  }
+  const n = { ...s, [check]: true };
+  if (!n.recall || !n.listen) return n;
+  const step = Math.min(STEPS, s.step + 1);
+  return { step, due: day(WAIT[step]), recall: false, listen: false, passed: true };
+}
+
+// Progreso: un documento por letra o frase. La base de datos es la única fuente; aquí no hay copia aparte.
+// Los documentos de la versión anterior ({ ok, no }) cuentan como vistos, con todas las pruebas por pasar.
+let docs = null;
+let saved = null;
+const seen = item => saved.has(item.id);
+function stateOf(item) {
+  const { step = 0, due = '', recall = false, listen = false, passed = false } = saved?.get(item.id) ?? {};
+  return { step, due, recall, listen, passed };
+}
+const isPassed = lesson => lesson.items.every(i => stateOf(i).passed);
+const isOpen = lesson => TRACKS[lesson.track].slice(0, TRACKS[lesson.track].indexOf(lesson)).every(isPassed);
+const isDue = item => seen(item) && stateOf(item).due <= day();
+
+function status(text) {
+  $('status').textContent = text;
+  $('status').hidden = !text;
+}
+
+async function openProgress() {
+  const slow = setTimeout(() => status('Tu progreso está tardando en cargar. Revisa tu conexión.'), 10000);
+  const fail = why => {
+    clearTimeout(slow);
+    saved = null;
+    render();
+    status(`No se pudo abrir tu progreso (${why}). Permite que esta página guarde datos en tu navegador y ábrela otra vez.`);
+  };
+  const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+  const uid = await user?.id();
+  if (!db || !uid) return fail('sin sesión');
+  docs = db.collection('data/users/' + uid);
+  docs.onSnapshot(snap => {
+    if (!saved && snap.metadata.fromCache) return;
+    const first = !saved;
+    saved = new Map(snap.docs.map(d => [d.id, d.data()]));
+    if (first) {
+      clearTimeout(slow);
+      render();
+    }
+  }, e => fail(e.code));
+}
+
+// Voz: la voz coreana del propio teléfono.
+const synth = window.speechSynthesis;
+let voiceError = '';
+const koreanVoice = () => synth.getVoices().find(v => v.lang.toLowerCase().startsWith('ko'));
+function voiceProblem() {
+  if (!synth) return 'Este navegador no tiene voz. Abre la app en Chrome.';
+  if (synth.getVoices().length && !koreanVoice()) return 'Tu teléfono no tiene instalada la voz coreana.';
+  return voiceError;
+}
+function speak(text) {
+  if (!synth) return status(voiceProblem());
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ko-KR';
+  u.rate = 0.8;
+  const voice = koreanVoice();
+  if (voice) u.voice = voice;
+  u.onend = () => { voiceError = ''; };
+  u.onerror = e => {
+    if (['interrupted', 'canceled', 'not-allowed'].includes(e.error)) return;
+    voiceError = `Tu teléfono no pudo reproducir la voz coreana (${e.error}).`;
+    status(voiceError);
+  };
+  synth.cancel();
+  synth.speak(u);
+  status(voiceProblem());
+}
+synth?.getVoices();
+
+// El personaje: la letra ㅎ con un gat, el sombrero tradicional. Cambia de cara según la respuesta.
+const FACES = {
+  hi: '<circle cx="226" cy="312" r="12"/><circle cx="286" cy="312" r="12"/><path d="M230 344Q256 366 282 344" class="line"/>',
+  yes: '<path d="M210 316Q225 294 240 316M272 316Q287 294 302 316" class="line"/><path d="M226 334H286Q282 372 256 372Q230 372 226 334Z"/>',
+  no: '<circle cx="226" cy="316" r="12"/><circle cx="286" cy="316" r="12"/><path d="M232 360Q256 338 280 360" class="line"/>',
+  rest: '<path d="M210 312Q225 328 240 312M272 312Q287 328 302 312" class="line"/><path d="M240 346Q256 358 272 346" class="line"/>'
+};
+const BEADS = Array.from({ length: 21 }, (_, i) => {
+  const angle = (i * 12 - 30) * Math.PI / 180;
+  const middle = i === 10;
+  return `<circle cx="${256 + 136 * Math.cos(angle)}" cy="${322 + 136 * Math.sin(angle)}" r="${middle ? 15 : 9}" fill="${middle ? '#19a7a0' : '#ffd23f'}"/>`;
+}).join('');
+const HAT = '<use href="#hat" x="56" y="54" width="400" height="164"/>';
+const head = face => `<circle cx="256" cy="322" r="80" fill="#fff4e2" stroke="currentColor" stroke-width="36"/>${FACES[face]}${face === 'no' ? `<g transform="rotate(-9 256 200)">${HAT}</g>` : HAT}`;
+const who = (face, size = '') => `<svg class="who ${face} ${size}" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">${BEADS}${head(face)}</svg>`;
+const tell = (face, html) => `<div class="tell">${who(face)}<div>${html}</div></div>`;
+
+// Icono de cada lección: su primera letra con el sombrero, o el personaje con un objeto en las frases.
+const PROPS = {
+  saludos: '<path d="M4 5H20V16H11L6 20V16H4Z"/>',
+  cortesia: '<path d="M12 20C2 13 4 5 8.5 5Q11 5 12 8Q13 5 15.5 5C20 5 22 13 12 20Z"/>',
+  presentarse: '<path d="M4 6H20V19H4Z"/><path d="M8 11H16M8 15H13" stroke="#ffc531" stroke-width="2"/><path d="M12 2V6" class="line"/>',
+  entenderse: '<path d="M8 9Q8 5 12 5Q16 5 16 8.500Q16 11 12 13V15" class="line"/><circle cx="12" cy="19.5" r="1.8"/>',
+  comer: '<path d="M3 11H21Q20 20 12 20Q4 20 3 11Z"/><path d="M10 10L17 2M14 10L20 4" class="line"/>',
+  moverse: '<path d="M12 22Q5 14 5 9A7 7 0 0 1 19 9Q19 14 12 22Z"/><circle cx="12" cy="9" r="2.6" fill="#ffc531"/>'
+};
+const lessonIcon = l => PROPS[l.id]
+  ? `<svg class="who" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><g transform="translate(-34 -14)">${head('hi')}</g><circle cx="374" cy="374" r="112" fill="#ffc531"/><g class="prop" transform="translate(290 290) scale(7)">${PROPS[l.id]}</g></svg>`
+  : `<svg class="who" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><use href="#hat" x="17" y="5" width="66" height="27"/><text x="50" y="87" lang="ko">${l.items[0].ko[0]}</text></svg>`;
+
+const VOICE_HELP = 'Abre esta página en Chrome y sube el volumen. Si sigue sin sonar, busca «texto a voz» en los Ajustes del teléfono e instala los datos de voz de coreano.';
+const HERO = {
+  hangul: `<h1>Lee coreano</h1>
+    <div class="block"><svg viewBox="0 0 410 430" fill="currentColor" role="img" aria-label="한"><g transform="translate(-42 -40) scale(.74)">${head('hi')}</g><path d="M306 20H352V136H408V180H352V296H306ZM86 306H132V382H362V426H86Z"/></svg><ul><li><b lang="ko">ㅎ</b>h, arriba</li><li><b lang="ko">ㅏ</b>a, al lado</li><li><b lang="ko">ㄴ</b>n, debajo</li></ul></div>
+    <p>Las letras se juntan en bloques. Cada bloque es una sílaba: ㅎ + ㅏ + ㄴ se lee «han».</p>`,
+  frases: `<h1>Habla coreano</h1>
+    <div class="block"><svg class="hi" viewBox="50 44 412 440" fill="currentColor" aria-hidden="true">${BEADS}${head('hi')}</svg><b class="bubble" lang="ko">안녕하세요</b></div>
+    <p>Frases en tono cortés, que puedes usar con cualquier persona.</p>`
+};
+
+function itemRow(i) {
+  const s = stateOf(i);
+  const progress = !seen(i) ? '' : s.step === STEPS ? `Aprendida. Vuelve ${showDay(s.due)}.` : s.step ? `Repaso ${s.step} de ${STEPS}. Vuelve ${showDay(s.due)}.` : 'Por pasar.';
+  return `<button class="item${i.words ? ' long' : ''}" data-say="${i.id}"><b lang="ko">${i.ko}</b><span><strong>${i.words ? i.answer : i.rom}</strong><small>${i.words ? i.rom + (i.note ? '. ' + i.note : '') : i.note}</small><small class="step">${progress}</small></span></button>`;
+}
+
+function lessonRow(l, index, lessons) {
+  const states = l.items.map(stateOf);
+  const count = test => states.filter(test).length;
+  const sounds = `<span lang="ko">${l.items.slice(0, l.track === 'frases' ? 2 : 7).map(i => i.ko).join(l.track === 'frases' ? ' · ' : ' ')}</span>`;
+  if (!isOpen(l)) return `<div class="locked">${lessonIcon(l)}<h2>${l.title}</h2>${sounds}<span>Bloqueada. Se abre al pasar «${lessons[index - 1].title}».</span></div>`;
+  return `
+    <details>
+      <summary>${lessonIcon(l)}<h2>${l.title}</h2>${sounds}<span>${count(s => s.passed)} de ${l.items.length} pasadas, ${count(s => s.step === STEPS)} aprendidas</span>
+        <i style="--p:${100 * states.reduce((sum, s) => sum + s.step, 0) / (STEPS * l.items.length)}%"></i></summary>
+      <div class="in">${l.items.map(itemRow).join('')}<a class="go" href="#practica-${l.id}">Practicar esta lección</a></div>
+    </details>`;
+}
+
+function showTrack(track) {
+  const reviews = saved ? TRACKS[track].flatMap(l => l.items).filter(i => isDue(i) && stateOf(i).step).length : 0;
+  $('main').innerHTML = `
+    <section class="hero">${HERO[track]}<br><a class="go" href="#practica-${track}">${reviews ? `Practicar (${reviews} ${reviews > 1 ? 'repasos' : 'repaso'} hoy)` : 'Practicar'}</a></section>
+    <p class="status install"><strong>Instálala antes de empezar.</strong> Android: menú ⋮ de Chrome y «Agregar a la pantalla principal». iPhone: botón Compartir de Safari y «Agregar a inicio». Tu progreso se guarda solo en este teléfono.</p>
+    <section>${saved ? TRACKS[track].map(lessonRow).join('') : '<p class="help">Aquí aparecerán tus lecciones cuando cargue tu progreso.</p>'}</section>
+    <section class="help">
+      <p><strong>Las reglas.</strong> Para pasar una letra o frase tienes que escribirla de memoria y reconocerla de oído. Cuando pasas todas las de una lección, se abre la siguiente.</p>
+      <p>Cuenta como aprendida tras ${STEPS} repasos correctos: el primer día y 1, 3 y 7 días después. Luego vuelve cada ${WAIT[STEPS]} días. Si fallas, baja un paso.</p>
+      <p><strong>¿No se oye?</strong> ${VOICE_HELP}</p>
+      <p><small>Basada en <a href="https://github.com/jairtrejo/kana">Kana</a>, de Javier Jair Trejo García (licencia MIT).</small></p>
+    </section>`;
+  $('main').scrollTop = 0;
+}
+
+const lessonsFor = name => (TRACKS[name] ?? LESSONS.filter(l => l.id === name)).filter(isOpen);
+
+// Decide qué toca: primero los repasos del día, luego lo que falta por pasar, y de una en una las letras nuevas.
+function nextTask(items, lastId) {
+  const due = items.filter(isDue);
+  const reviews = due.filter(i => stateOf(i).step);
+  const learning = due.filter(i => !stateOf(i).step);
+  const fresh = items.find(i => !seen(i));
+  if (!reviews.length && fresh && learning.length < 3) return { item: fresh, check: 'new' };
+  const mute = voiceProblem();
+  const usable = list => mute ? list.filter(i => !stateOf(i).recall) : list;
+  const pool = usable(reviews).length ? usable(reviews) : usable(learning);
+  if (!pool.length) return fresh ? { item: fresh, check: 'new' } : { check: due.length ? 'mute' : 'done' };
+  const others = pool.filter(i => i.id !== lastId);
+  const item = sample(others.length ? others : pool);
+  const s = stateOf(item);
+  return { item, check: s.recall ? 'listen' : s.listen || mute ? 'recall' : sample(['recall', 'listen']) };
+}
+
+function choices(item, lessons) {
+  const others = shuffle(lessonsFor(lessons[0].track).flatMap(l => l.items).filter(i => i !== item && i.kind === item.kind));
+  const picked = [item];
+  for (const i of [...others.filter(i => share(CONFUSED, i, item)), ...others.filter(i => !share(CONFUSED, i, item))])
+    if (picked.length < 4 && !picked.some(p => share(SAME_SOUND, p, i))) picked.push(i);
+  return shuffle(picked);
+}
+
+function tilesFor(item) {
+  const pool = LESSONS.find(l => l.items.includes(item)).items.filter(i => i.join === item.join).flatMap(i => i.tiles);
+  const extra = [...new Set(pool)].filter(t => !item.tiles.some(own => own.includes(t) || t.includes(own)));
+  return shuffle([...item.tiles, ...shuffle(extra).slice(0, 3)]);
+}
+
+function frame(title, body, button) {
+  $('main').innerHTML = `
+    <section class="quiz">
+      <div class="top"><a href="#${title.track}" aria-label="Volver a las lecciones">←</a>${lessonIcon(title)}<strong>${title.title}</strong><span>${title.items.filter(i => stateOf(i).passed).length} de ${title.items.length}</span></div>
+      ${body}
+      <button class="go" id="next">${button}</button>
+    </section>`;
+  $('main').scrollTop = 0;
+}
+
+const facts = item => `<strong><span lang="ko">${item.ko}</span> · ${item.rom}</strong>${item.words ? `<br>${item.answer}` : ''}${item.note ? `<br>${item.note}` : ''}<br><button class="again" data-say="${item.id}">Oír</button>`;
+
+function practice(name, lastId) {
+  const lessons = lessonsFor(name);
+  const { item, check } = nextTask(lessons.flatMap(l => l.items), lastId);
+  const lesson = item ? lessons.find(l => l.items.includes(item)) : lessons.at(-1);
+  status('');
+
+  // El botón sigue adelante solo cuando la respuesta ya está guardada, así nunca hay dos escrituras a la vez.
+  async function save(state, then) {
+    const next = $('next');
+    next.disabled = true;
+    next.textContent = 'Guardando…';
+    try {
+      await docs.doc(item.id).set(state);
+      if (!next.isConnected) return;
+      status('');
+      then(next);
+    } catch (e) {
+      if (!next.isConnected) return;
+      status(`No se guardó (${e.code}). Tu navegador no deja guardar datos o no tiene espacio.`);
+      next.textContent = 'Guardar otra vez';
+      next.onclick = () => save(state, then);
+    }
+    next.disabled = false;
+  }
+
+  function finish(right) {
+    const before = isPassed(lesson);
+    const old = stateOf(item);
+    const state = grade(old, check, right);
+    const news = !right ? (old.step ? `Baja al paso ${state.step}. Vuelve ${showDay(state.due)}.` : 'Tendrás que escribirla y escucharla otra vez.')
+      : state.step > old.step || !state.recall && !state.listen ? `Repaso ${state.step} de ${STEPS} listo. Vuelve ${showDay(state.due)}.`
+      : check === 'recall' ? 'Falta reconocerla de oído.' : 'Falta escribirla de memoria.';
+    $('say').innerHTML = tell(right ? 'yes' : 'no', `<p class="${right ? 'yes' : 'no'}">${right ? 'Correcto.' : 'No es correcto.'} ${news}</p>${facts(item)}`);
+    save(state, next => {
+      if (!before && isPassed(lesson)) {
+        const opened = TRACKS[lesson.track][TRACKS[lesson.track].indexOf(lesson) + 1];
+        $('say').querySelector('p').textContent = `¡Pasaste «${lesson.title}»!${opened ? ` Se abrió «${opened.title}».` : ''}`;
+      }
+      next.textContent = 'Siguiente';
+      next.onclick = () => practice(name, item.id);
+    });
+  }
+
+  if (check === 'new') {
+    frame(lesson, `<div class="ask"><span>Nueva</span><b lang="ko" class="${item.words ? 'long' : ''}">${item.ko}</b></div><div class="say">${tell('hi', facts(item))}</div>`, 'Ya la estudié');
+    $('next').onclick = () => save({ ...stateOf(item), due: day() }, () => practice(name, item.id));
+    speak(item.voice);
+  } else if (check === 'recall') {
+    askRecall(item, lesson, finish);
+  } else if (check === 'listen') {
+    askListen(item, lesson, lessons, finish, () => showMute(name, lesson));
+  } else if (check === 'mute') {
+    showMute(name, lesson);
+  } else {
+    const due = lessons.flatMap(l => l.items).map(i => stateOf(i).due).sort()[0];
+    frame(lesson, `<div class="ask">${who('rest', 'big')}<b class="long">Terminaste por hoy</b><p>El próximo repaso es ${showDay(due)}. Si vuelves ese día, lo recordarás mejor.</p></div>`, 'Volver a las lecciones');
+    $('next').onclick = () => { location.hash = lesson.track; };
+  }
+}
+
+function askRecall(item, lesson, finish) {
+  const tiles = item.phrase ? tilesFor(item) : null;
+  const pad = tiles
+    ? `<div class="tiles">${tiles.map((t, i) => `<button data-key="${i}" lang="ko">${t}</button>`).join('')}</div>`
+    : KEYS.map(row => `<div class="row">${[...row].map(k => `<button data-key="${k}" lang="ko">${k}</button>`).join('')}</div>`).join('');
+  frame(lesson, `
+    <div class="ask"><span>${item.phrase ? 'Arma la frase en coreano' : item.words ? 'Escribe la palabra en coreano' : 'Escribe lo que suena así'}</span><b class="${item.words ? 'long' : ''}">${item.answer}</b>
+      <div class="typed"><output id="typed" lang="ko"></output><button id="erase" aria-label="Borrar lo último">⌫</button></div></div>
+    <div class="say" id="say"><div class="pad" id="pad">${pad}</div></div>`, 'Comprobar');
+  const pressed = [];
+  const written = () => tiles ? pressed.map(i => tiles[i]).join(item.join) : compose(pressed);
+  const paint = () => {
+    $('typed').textContent = written();
+    $('next').disabled = $('erase').disabled = !pressed.length;
+    if (tiles) for (const b of $('pad').querySelectorAll('button')) b.disabled = pressed.includes(b.dataset.key);
+  };
+  paint();
+  $('pad').onclick = e => {
+    const key = e.target.closest('[data-key]')?.dataset.key;
+    if (!key || pressed.length >= 12) return;
+    pressed.push(key);
+    paint();
+  };
+  $('erase').onclick = () => { pressed.pop(); paint(); };
+  $('next').onclick = () => {
+    const right = [item.plain ?? item.ko, ...item.same].includes(written());
+    $('erase').remove();
+    $('typed').className = right ? 'good' : 'bad';
+    finish(right);
+    speak(item.voice);
+  };
+}
+
+function askListen(item, lesson, lessons, finish, mute) {
+  frame(lesson, `
+    <div class="ask"><span>${item.words ? '¿Qué significa lo que oyes?' : '¿Qué letra oyes?'}</span><button class="play" data-say="${item.id}" aria-label="Oír otra vez"><svg viewBox="0 0 24 24" width="64" height="64" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5a9 9 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div class="say" id="say"><button class="again" id="mute">No se oye</button></div>
+    <div class="opts${item.words ? ' long' : ''}" id="opts">${choices(item, lessons).map(o => `<button data-option="${o.id}" ${item.words ? '' : 'lang="ko"'}>${item.words ? o.answer : o.ko}</button>`).join('')}</div>`, 'Siguiente');
+  $('next').disabled = true;
+  $('mute').onclick = mute;
+  $('opts').onclick = e => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    for (const b of $('opts').children) {
+      b.disabled = true;
+      if (b.dataset.option === item.id) b.classList.add('good');
+      else b.hidden = b !== button;
+    }
+    const right = button.dataset.option === item.id;
+    if (!right) button.classList.add('bad');
+    finish(right);
+  };
+  speak(item.voice);
+}
+
+function showMute(name, lesson) {
+  frame(lesson, `<div class="ask">${who('no', 'big')}<b class="long">No se oye el coreano</b><p>${voiceProblem() || 'No oíste el audio, así que esta pregunta no cuenta como error.'}</p>
+    <p>Sin voz no puedes pasar las pruebas de escuchar, y la lección siguiente seguirá bloqueada.</p><p>${VOICE_HELP}</p>
+    <button class="again" id="test">Probar la voz</button></div>`, 'Ya la oigo, seguir');
+  $('test').onclick = () => speak('안녕하세요');
+  $('next').onclick = () => {
+    voiceError = '';
+    practice(name);
+  };
+}
+
+function render() {
+  const hash = location.hash.slice(1);
+  const name = hash.startsWith('practica-') ? hash.slice(9) : '';
+  const quiz = !!name && (!saved || lessonsFor(name).length > 0);
+  $('nav').hidden = quiz;
+  status('');
+  if (quiz) {
+    if (saved) practice(name);
+    else $('main').innerHTML = '<p class="help">Cargando tu progreso…</p>';
+    return;
+  }
+  const track = TRACKS[hash] ? hash : LESSONS.find(l => l.id === name)?.track ?? 'hangul';
+  for (const a of $('nav').children) a.ariaCurrent = a.hash === '#' + track ? 'page' : null;
+  showTrack(track);
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-say]');
+  if (b) speak(byId.get(b.dataset.say).voice);
+});
+addEventListener('hashchange', render);
+render();
+openProgress();
+</script>
+</body>
+</html>
